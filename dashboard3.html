@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microfinancial Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { background-color: #f5f2ed; }
+    .sidebar { background-color: #3a5a40; color: #fff; }
+    .active { background-color: #588157; }
+    .card { background-color: #fff; border-radius: 1rem; padding: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .btn { background-color: #a3b18a; color: #fff; padding: 0.5rem 1rem; border-radius: 0.5rem; }
+    .btn:hover { background-color: #588157; }
+  </style>
+</head>
+<body class="flex h-screen">
+  <!-- Sidebar -->
+  <aside class="sidebar w-64 p-4 space-y-4">
+    <h2 class="text-2xl font-bold mb-6">MicroFinance</h2>
+    <nav class="space-y-2">
+      <button class="w-full text-left p-2 rounded active" onclick="showSection('dashboard')">Dashboard</button>
+      <button class="w-full text-left p-2 rounded" onclick="showSection('disbursement')">Disbursement</button>
+      <button class="w-full text-left p-2 rounded" onclick="showSection('ledger')">General Ledger</button>
+      <button class="w-full text-left p-2 rounded" onclick="showSection('accounts')">Accounts Payable/Receivable</button>
+      <button class="w-full text-left p-2 rounded" onclick="showSection('collection')">Collection</button>
+      <button class="w-full text-left p-2 rounded" onclick="showSection('budget')">Budget Management</button>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 overflow-y-auto">
+    <!-- Dashboard -->
+    <section id="dashboard" class="space-y-6">
+      <h1 class="text-3xl font-bold text-gray-800">Dashboard</h1>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="card">Cash Balance: <span id="cashBalance">₱50,000</span></div>
+        <div class="card">Net Income: <span id="netIncome">₱12,500</span></div>
+        <div class="card">Outstanding Payables: <span id="totalPayables">₱0</span></div>
+        <div class="card">Outstanding Receivables: <span id="totalReceivables">₱0</span></div>
+        <div class="card">Collection Rate: <span id="collectionRate">85%</span></div>
+        <div class="card">Budget Utilization: <span id="budgetUtilization">70%</span></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card"><canvas id="cashFlowChart"></canvas></div>
+        <div class="card"><canvas id="expenseChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Disbursement -->
+    <section id="disbursement" class="hidden space-y-4">
+      <h1 class="text-2xl font-bold">Disbursement</h1>
+      <form id="disbursementForm" class="grid grid-cols-1 md:grid-cols-4 gap-2">
+        <input type="text" placeholder="Reference No." class="p-2 border rounded" id="disRef" required>
+        <input type="text" placeholder="Payee" class="p-2 border rounded" id="disPayee" required>
+        <input type="number" placeholder="Amount" class="p-2 border rounded" id="disAmount" required>
+        <input type="text" placeholder="Purpose" class="p-2 border rounded" id="disPurpose" required>
+        <button type="submit" class="btn col-span-1 md:col-span-4">Add Disbursement</button>
+      </form>
+      <table class="w-full bg-white shadow rounded">
+        <thead class="bg-gray-100">
+          <tr><th>Date</th><th>Ref</th><th>Payee</th><th>Amount</th><th>Purpose</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="disbursementTable"></tbody>
+      </table>
+    </section>
+
+    <!-- General Ledger -->
+    <section id="ledger" class="hidden space-y-4">
+      <h1 class="text-2xl font-bold">General Ledger</h1>
+      <form id="ledgerForm" class="grid grid-cols-1 md:grid-cols-5 gap-2">
+        <input type="text" placeholder="Ref No." id="ledRef" class="p-2 border rounded" required>
+        <input type="text" placeholder="Account" id="ledAccount" class="p-2 border rounded" required>
+        <input type="number" placeholder="Debit" id="ledDebit" class="p-2 border rounded">
+        <input type="number" placeholder="Credit" id="ledCredit" class="p-2 border rounded">
+        <button type="submit" class="btn">Add Entry</button>
+      </form>
+      <table class="w-full bg-white shadow rounded">
+        <thead class="bg-gray-100"><tr><th>Date</th><th>Ref</th><th>Account</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead>
+        <tbody id="ledgerTable"></tbody>
+      </table>
+    </section>
+
+    <!-- Accounts -->
+    <section id="accounts" class="hidden space-y-6">
+      <h1 class="text-2xl font-bold">Accounts Payable / Receivable</h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h2 class="text-xl font-semibold">Accounts Payable</h2>
+          <form id="payableForm" class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-2">
+            <input type="text" placeholder="Vendor" id="payVendor" class="p-2 border rounded" required>
+            <input type="number" placeholder="Amount" id="payAmount" class="p-2 border rounded" required>
+            <button type="submit" class="btn">Add Payable</button>
+          </form>
+          <table class="w-full bg-white shadow rounded">
+            <thead class="bg-gray-100"><tr><th>Vendor</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="payableTable"></tbody>
+          </table>
+        </div>
+        <div>
+          <h2 class="text-xl font-semibold">Accounts Receivable</h2>
+          <form id="receivableForm" class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-2">
+            <input type="text" placeholder="Client" id="recClient" class="p-2 border rounded" required>
+            <input type="number" placeholder="Amount" id="recAmount" class="p-2 border rounded" required>
+            <button type="submit" class="btn">Add Receivable</button>
+          </form>
+          <table class="w-full bg-white shadow rounded">
+            <thead class="bg-gray-100"><tr><th>Client</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="receivableTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section id="collection" class="hidden space-y-4">
+      <h1 class="text-2xl font-bold">Collection</h1>
+      <form id="collectionForm" class="grid grid-cols-1 md:grid-cols-3 gap-2">
+        <input type="text" placeholder="Client" id="colClient" class="p-2 border rounded" required>
+        <input type="number" placeholder="Amount" id="colAmount" class="p-2 border rounded" required>
+        <button type="submit" class="btn">Add Collection</button>
+      </form>
+      <div class="card">Total Collected: <span id="totalCollected">₱0</span></div>
+      <table class="w-full bg-white shadow rounded">
+        <thead class="bg-gray-100"><tr><th>Client</th><th>Amount</th><th>Date</th></tr></thead>
+        <tbody id="collectionTable"></tbody>
+      </table>
+    </section>
+
+    <!-- Budget -->
+    <section id="budget" class="hidden space-y-4">
+      <h1 class="text-2xl font-bold">Budget Management</h1>
+      <form id="budgetForm" class="grid grid-cols-1 md:grid-cols-4 gap-2">
+        <input type="text" placeholder="Category" id="budCategory" class="p-2 border rounded" required>
+        <input type="number" placeholder="Planned Amount" id="budAmount" class="p-2 border rounded" required>
+        <input type="text" placeholder="Period" id="budPeriod" class="p-2 border rounded" required>
+        <button type="submit" class="btn">Add Budget</button>
+      </form>
+      <table class="w-full bg-white shadow rounded">
+        <thead class="bg-gray-100"><tr><th>Category</th><th>Planned</th><th>Actual</th><th>Variance</th></tr></thead>
+        <tbody id="budgetTable"></tbody>
+      </table>
+      <div class="card"><canvas id="budgetChart"></canvas></div>
+    </section>
+  </main>
+
+  <script>
+    // Section Switching
+    function showSection(id) {
+      document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Disbursement Logic
+    document.getElementById('disbursementForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const ref = disRef.value, payee = disPayee.value, amt = disAmount.value, purpose = disPurpose.value;
+      const row = `<tr><td>${new Date().toLocaleDateString()}</td><td>${ref}</td><td>${payee}</td><td>₱${amt}</td><td>${purpose}</td><td id="status">Pending</td><td><button onclick="this.closest('tr').querySelector('#status').innerText='Approved'" class="text-green-600">Approve</button> | <button onclick="this.closest('tr').querySelector('#status').innerText='Rejected'" class="text-red-600">Reject</button></td></tr>`;
+      disbursementTable.insertAdjacentHTML('beforeend', row);
+      e.target.reset();
+    });
+
+    // Ledger Logic
+    let balance = 0;
+    document.getElementById('ledgerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const ref = ledRef.value, acc = ledAccount.value, debit = parseFloat(ledDebit.value)||0, credit = parseFloat(ledCredit.value)||0;
+      balance += debit - credit;
+      const row = `<tr><td>${new Date().toLocaleDateString()}</td><td>${ref}</td><td>${acc}</td><td>₱${debit}</td><td>₱${credit}</td><td>₱${balance}</td></tr>`;
+      ledgerTable.insertAdjacentHTML('beforeend', row);
+      e.target.reset();
+    });
+
+    // Payables
+    let totalPay = 0, totalRec = 0;
+    payableForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const vendor = payVendor.value, amt = payAmount.value;
+      totalPay+=parseFloat(amt);
+      document.getElementById('totalPayables').innerText = '₱'+totalPay;
+      const row=`<tr><td>${vendor}</td><td>₱${amt}</td><td id="status">Unpaid</td><td><button onclick="this.closest('tr').querySelector('#status').innerText='Paid'; this.remove()" class="text-green-600">Mark Paid</button></td></tr>`;
+      payableTable.insertAdjacentHTML('beforeend',row);
+      e.target.reset();
+    });
+    receivableForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const client = recClient.value, amt = recAmount.value;
+      totalRec+=parseFloat(amt);
+      document.getElementById('totalReceivables').innerText = '₱'+totalRec;
+      const row=`<tr><td>${client}</td><td>₱${amt}</td><td id="status">Unreceived</td><td><button onclick="this.closest('tr').querySelector('#status').innerText='Received'; this.remove()" class="text-green-600">Mark Received</button></td></tr>`;
+      receivableTable.insertAdjacentHTML('beforeend',row);
+      e.target.reset();
+    });
+
+    // Collection
+    let totalCol = 0;
+    collectionForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const client=colClient.value, amt=colAmount.value;
+      totalCol+=parseFloat(amt);
+      totalCollected.innerText='₱'+totalCol;
+      const row=`<tr><td>${client}</td><td>₱${amt}</td><td>${new Date().toLocaleDateString()}</td></tr>`;
+      collectionTable.insertAdjacentHTML('beforeend',row);
+      e.target.reset();
+    });
+
+    // Budget
+    budgetForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const cat=budCategory.value, plan=parseFloat(budAmount.value), per=budPeriod.value;
+      const actual = Math.floor(Math.random()*plan*1.2);
+      const variance = actual-plan;
+      const varColor = variance<=0 ? 'text-green-600' : 'text-red-600';
+      const row=`<tr><td>${cat} (${per})</td><td>₱${plan}</td><td>₱${actual}</td><td class="${varColor}">₱${variance}</td></tr>`;
+      budgetTable.insertAdjacentHTML('beforeend',row);
+      e.target.reset();
+    });
+
+    // Charts
+    new Chart(document.getElementById('cashFlowChart'), {
+      type: 'line',
+      data: { labels: ['Jan','Feb','Mar','Apr','May'], datasets: [{ label: 'Cash Flow', data: [5000,7000,8000,6500,9000], borderColor: '#588157'}]}
+    });
+    new Chart(document.getElementById('expenseChart'), {
+      type: 'doughnut',
+      data: { labels: ['Salaries','Supplies','Utilities','Others'], datasets: [{ data: [3000,1500,1000,500], backgroundColor:['#3a5a40','#a3b18a','#dad7cd','#588157']}]}
+    });
+    new Chart(document.getElementById('budgetChart'), {
+      type: 'bar',
+      data: { labels: ['HR','Ops','IT','Marketing'], datasets:[{label:'Budget', data:[5000,7000,3000,4000], backgroundColor:'#3a5a40'}]}
+    });
+  </script>
+</body>
+</html>

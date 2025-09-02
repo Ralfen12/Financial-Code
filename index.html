@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Microfinance l: Financials with Predictive Budgeting and Cash Flow Forecasting Using Time Series Analysis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Enable Tailwind Dark Mode via class
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-blue-100 via-white to-purple-100 dark:from-gray-900 dark:via-gray-800 dark:to-black flex items-center justify-center min-h-screen p-4 transition-colors duration-500">
+
+  <!-- Card -->
+  <div class="w-full max-w-sm bg-white dark:bg-gray-900 shadow-2xl rounded-2xl p-6 animate-fade-in">
+    
+    <!-- Header with Dark Mode Toggle -->
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-3xl font-bold text-gray-700 dark:text-white">FINANCIAL</h2>
+      <!-- Dark Mode Button -->
+      <button id="darkToggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 transition">
+        <span id="sun" class="hidden">☀️</span>
+        <span id="moon">🌙</span>
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form id="loginForm" class="space-y-4">
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-600 dark:text-gray-300">Email</label>
+        <input type="email" id="email" name="email" 
+               class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none dark:bg-gray-800 dark:text-white dark:border-gray-600"
+               placeholder="Enter your email">
+      </div>
+
+      <!-- Password with Eye Toggle -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-600 dark:text-gray-300">Password</label>
+        <div class="relative">
+          <input type="password" id="password" name="password" 
+                 class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none pr-10 dark:bg-gray-800 dark:text-white dark:border-gray-600"
+                 placeholder="Enter your password">
+          <!-- Eye Button -->
+          <button type="button" id="togglePassword" 
+                  class="absolute inset-y-0 right-3 flex items-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition">
+            <!-- Default: eye icon -->
+            <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                 viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 
+                       4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <!-- Hidden: eye-off icon -->
+            <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none"
+                 viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 
+                       0-8.268-2.943-9.542-7a9.956 9.956 0 
+                       012.913-4.568M6.223 
+                       6.223A9.956 9.956 0 0112 5c4.477 0 
+                       8.268 2.943 9.542 7a9.958 9.958 0 
+                       01-4.132 5.411M15 12a3 3 0 
+                       11-6 0 3 3 0 016 0zM3 3l18 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" id="rememberMe" class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+          <span class="text-gray-600 dark:text-gray-300">Remember Me</span>
+        </label>
+        <a href="#" class="text-blue-500 hover:underline">Forgot Password?</a>
+      </div>
+
+      <!-- Error Message -->
+      <p id="errorMsg" class="text-red-500 text-sm hidden">Please fill all fields correctly.</p>
+
+      <!-- Login Button -->
+      <button type="submit" 
+              class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg shadow-md transition transform hover:scale-[1.02] duration-200 ease-in-out">
+        Login
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="flex items-center my-4">
+      <div class="flex-grow border-t border-gray-300 dark:border-gray-600"></div>
+      <span class="px-2 text-gray-500 text-sm">OR</span>
+      <div class="flex-grow border-t border-gray-300 dark:border-gray-600"></div>
+    </div>
+
+    <!-- Social Logins -->
+    <div class="space-y-2">
+      <button class="w-full flex items-center justify-center space-x-2 border rounded-lg py-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition transform hover:scale-[1.02] dark:border-gray-600">
+        <img src="https://www.svgrepo.com/show/355037/google.svg" class="w-5 h-5" alt="Google">
+        <span class="text-gray-700 dark:text-white">Continue with Google</span>
+      </button>
+      <button class="w-full flex items-center justify-center space-x-2 border rounded-lg py-2 hover:bg-blue-700 transition transform hover:scale-[1.02] bg-blue-600 text-white">
+        <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" class="w-5 h-5 bg-white rounded-full" alt="Facebook">
+        <span>Continue with Facebook</span>
+      </button>
+      <button class="w-full flex items-center justify-center space-x-2 border rounded-lg py-2 hover:bg-gray-900 transition transform hover:scale-[1.02] bg-gray-800 text-white">
+        <img src="https://www.svgrepo.com/show/512317/github-142.svg" class="w-5 h-5" alt="GitHub">
+        <span>Continue with GitHub</span>
+      </button>
+    </div>
+
+    <!-- Sign Up Link -->
+    <p class="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
+      Don’t have an account? 
+      <a href="#" class="text-blue-500 hover:underline font-medium">Sign up</a>
+    </p>
+  </div>
+
+  <!-- Custom Animations -->
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+  </style>
+
+  <!-- Script -->
+  <script>
+    const form = document.getElementById("loginForm");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const errorMsg = document.getElementById("errorMsg");
+
+    // Toggle Password
+    const togglePassword = document.getElementById("togglePassword");
+    const eyeOpen = document.getElementById("eyeOpen");
+    const eyeClosed = document.getElementById("eyeClosed");
+
+    togglePassword.addEventListener("click", () => {
+      if (password.type === "password") {
+        password.type = "text";
+        eyeOpen.classList.add("hidden");
+        eyeClosed.classList.remove("hidden");
+      } else {
+        password.type = "password";
+        eyeOpen.classList.remove("hidden");
+        eyeClosed.classList.add("hidden");
+      }
+    });
+
+    // Validation
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      if (email.value === "" || password.value === "") {
+        errorMsg.textContent = "All fields are required.";
+        errorMsg.classList.remove("hidden");
+      } else if (!validateEmail(email.value)) {
+        errorMsg.textContent = "Please enter a valid email.";
+        errorMsg.classList.remove("hidden");
+      } else {
+        errorMsg.classList.add("hidden");
+
+        const remember = document.getElementById("rememberMe").checked;
+        alert("Login Successful! " + (remember ? "We’ll remember you ✅" : "Not remembered ❌"));
+      }
+    });
+
+    function validateEmail(mail) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail);
+    }
+
+    // Dark Mode Toggle
+    const darkToggle = document.getElementById("darkToggle");
+    const sun = document.getElementById("sun");
+    const moon = document.getElementById("moon");
+
+    darkToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      if (document.documentElement.classList.contains("dark")) {
+        sun.classList.remove("hidden");
+        moon.classList.add("hidden");
+      } else {
+        sun.classList.add("hidden");
+        moon.classList.remove("hidden");
+      }
+    });
+  </script>
+
+</body>
+</html>
